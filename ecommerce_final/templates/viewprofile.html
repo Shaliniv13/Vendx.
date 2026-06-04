@@ -1,0 +1,76 @@
+{% extends 'layout.html' %}
+{% block title %}My Shop Profile - ShopConnect{% endblock %}
+{% block content %}
+
+{% if user %}
+<!-- PROFILE HEADER -->
+<div class="profile-header">
+  <img src="{{ url_for('uploaded_file', filename=user[3]) }}" alt="Shop" class="profile-avatar">
+  <h3>{{ user[2] }}</h3>
+  <p style="opacity:0.8;"><i class="fas fa-map-marker-alt mr-1"></i>{{ user[8] }}</p>
+</div>
+
+<div class="container my-4">
+  <div class="row">
+    <!-- Shop Details -->
+    <div class="col-md-7 mb-4">
+      <div class="profile-card">
+        <h5><i class="fas fa-store mr-2" style="color:var(--primary);"></i>Shop Information</h5>
+        <div class="info-row">
+          <span class="info-label">Owner</span>
+          <span class="info-value">{{ user[1] }}</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Shop Name</span>
+          <span class="info-value">{{ user[2] }}</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Contact</span>
+          <span class="info-value">{{ user[4] }}</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">City</span>
+          <span class="info-value">{{ user[8] }}</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Products</span>
+          <span class="info-value">{{ user[7] }}</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Description</span>
+          <span class="info-value">{{ user[9] }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="col-md-5 mb-4">
+      <div class="profile-card">
+        <h5><i class="fas fa-cogs mr-2" style="color:var(--primary);"></i>Quick Actions</h5>
+        <a href="{{ url_for('update_profile') }}" class="btn btn-primary btn-block mb-3">
+          <i class="fas fa-edit mr-1"></i> Update Profile
+        </a>
+        <a href="{{ url_for('view_messages') }}" class="btn btn-outline-primary btn-block mb-3">
+          <i class="fas fa-envelope mr-1"></i> View Messages
+        </a>
+        <a href="{{ url_for('logout') }}" class="btn btn-outline-secondary btn-block">
+          <i class="fas fa-sign-out-alt mr-1"></i> Logout
+        </a>
+      </div>
+
+      <div class="profile-card">
+        <h5><i class="fas fa-image mr-2" style="color:var(--primary);"></i>Shop Photo</h5>
+        <img src="{{ url_for('uploaded_file', filename=user[3]) }}" alt="Shop" class="img-fluid rounded" style="box-shadow:0 4px 12px rgba(0,0,0,0.12);">
+      </div>
+    </div>
+  </div>
+</div>
+{% else %}
+<div class="empty-state">
+  <div class="icon">🏪</div>
+  <h5>Profile not found</h5>
+  <a href="{{ url_for('owner_login') }}" class="btn btn-primary mt-3">Login Again</a>
+</div>
+{% endif %}
+
+{% endblock %}

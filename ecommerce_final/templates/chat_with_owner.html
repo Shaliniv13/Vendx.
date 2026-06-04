@@ -1,0 +1,112 @@
+{% extends 'layout.html' %}
+{% block title %}Chat with {{ owner[2] }} - ShopConnect{% endblock %}
+{% block content %}
+
+<div class="container my-4">
+  <div class="chat-wrapper">
+    <div class="chat-header">
+      {% if owner[3] %}
+        <img src="{{ url_for('uploaded_file', filename=owner[3]) }}" alt="Shop" style="width:44px;height:44px;border-radius:50%;object-fit:cover;">
+      {% else %}
+        <span style="font-size:2rem;">🏪</span>
+      {% endif %}
+      <div>
+        <h5>{{ owner[2] }}</h5>
+        <small style="opacity:0.75;"><i class="fas fa-map-marker-alt mr-1"></i>{{ owner[8] }} &bull; {{ owner[7] }}</small>
+      </div>
+    </div>
+
+    <!-- Chat History -->
+    <div class="chat-body" id="chatBody">
+      {% if chat_history %}
+        {% for msg in chat_history %}
+          {% if msg[1]|string == session.get('user_id')|string %}
+            <div class="d-flex justify-content-end mb-2">
+              <div>
+                <div class="msg-bubble msg-sent">{{ msg[3] }}</div>
+                <div class="msg-time text-right">{{ msg[4] }}</div>
+              </div>
+            </div>
+          {% else %}
+            <div class="d-flex justify-content-start mb-2">
+              <div>
+                <div class="msg-bubble msg-recv">{{ msg[3] }}</div>
+                <div class="msg-time">{{ msg[4] }}</div>
+              </div>
+            </div>
+          {% endif %}
+        {% endfor %}
+      {% else %}
+        <div class="empty-state">
+          <div class="icon">💬</div>
+          <h5>Start the conversation</h5>
+          <p>Send a message to {{ owner[1] }} about their products.</p>
+        </div>
+      {% endif %}
+    </div>
+
+    <!-- Input -->
+    <div class="chat-input-area">
+      <input type="text" id="messageInput" placeholder="Type your message..." autocomplete="off">
+      <button id="sendBtn"><i class="fas fa-paper-plane mr-1"></i> Send</button>
+    </div>
+  </div>
+
+  <div class="mt-3 text-center">
+    <a href="{{ url_for('search') }}" class="btn btn-outline-secondary btn-sm">
+      <i class="fas fa-arrow-left mr-1"></i> Back to Search
+    </a>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.1.3/socket.io.js"></script>
+<script>
+  const socket = io();
+  const chatBody = document.getElementById('chatBody');
+  const messageInput = document.getElementById('messageInput');
+  const sendBtn = document.getElementById('sendBtn');
+  const ownerId = {{ owner[0] }};
+
+  function scrollToBottom() {
+    chatBody.scrollTop = chatBody.scrollHeight;
+  }
+  scrollToBottom();
+
+  function appendMessage(text, type, time) {
+    const emptyState = chatBody.querySelector('.empty-state');
+    if (emptyState) emptyState.remove();
+
+    const wrapper = document.createElement('div');
+    wrapper.className = 'd-flex mb-2 ' + (type === 'sent' ? 'justify-content-end' : 'justify-content-start');
+    wrapper.innerHTML = `
+      <div>
+        <div class="msg-bubble ${type === 'sent' ? 'msg-sent' : 'msg-recv'}">${text}</div>
+        <div class="msg-time ${type === 'sent' ? 'text-right' : ''}">${time}</div>
+      </div>`;
+    chatBody.appendChild(wrapper);
+    scrollToBottom();
+  }
+
+  function sendMessage() {
+    const msg = messageInput.value.trim();
+    if (!msg) return;
+    const now = new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+    appendMessage(msg, 'sent', now);
+    socket.emit('send_message', { receiver_id: ownerId, message: msg });
+    messageInput.value = '';
+  }
+
+  sendBtn.addEventListener('click', sendMessage);
+  messageInput.addEventListener('keydown', e => { if (e.key === 'Enter') sendMessage(); });
+
+  socket.on('receive_message', data => {
+    if (data.sender_id != {{ session.get('user_id', 0) }}) {
+      const now = new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+      appendMessage(data.message, 'recv', now);
+    }
+  });
+</script>
+{% endblock %}

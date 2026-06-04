@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>{% block title %}ShopConnect{% endblock %}</title>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="{{ url_for('index') }}">Shop<span>Connect</span></a>
+  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+  <div class="collapse navbar-collapse" id="navbarNav">
+    <ul class="navbar-nav ml-auto align-items-center">
+      <li class="nav-item">
+        <a class="nav-link" href="{{ url_for('index') }}"><i class="fas fa-home mr-1"></i>Home</a>
+      </li>
+      {% if session.get('user_id') %}
+        <li class="nav-item">
+          <a class="nav-link" href="{{ url_for('search') }}"><i class="fas fa-search mr-1"></i>Search</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{{ url_for('view_usermessages') }}"><i class="fas fa-envelope mr-1"></i>Messages</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{{ url_for('logout') }}"><i class="fas fa-sign-out-alt mr-1"></i>Logout</a>
+        </li>
+      {% elif session.get('owner_id') %}
+        <li class="nav-item">
+          <a class="nav-link" href="{{ url_for('view_profile') }}"><i class="fas fa-store mr-1"></i>My Shop</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{{ url_for('view_messages') }}"><i class="fas fa-envelope mr-1"></i>Messages</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{{ url_for('logout') }}"><i class="fas fa-sign-out-alt mr-1"></i>Logout</a>
+        </li>
+      {% else %}
+        <li class="nav-item">
+          <a class="nav-link" href="{{ url_for('owner_login') }}"><i class="fas fa-store mr-1"></i>Shop Owner</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{{ url_for('user_login') }}"><i class="fas fa-user mr-1"></i>User Login</a>
+        </li>
+      {% endif %}
+    </ul>
+  </div>
+</nav>
+
+<!-- FLASH MESSAGES -->
+<div class="container mt-3">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+          {{ message }}
+          <button type="button" class="close" data-dismiss="alert"><span>&times;</span></button>
+        </div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+</div>
+
+<!-- CONTENT -->
+{% block content %}{% endblock %}
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-4 mb-4">
+        <h6>ShopConnect</h6>
+        <p style="font-size:0.9rem;">Connecting buyers with local shop owners easily and efficiently.</p>
+      </div>
+      <div class="col-md-4 mb-4">
+        <h6>Quick Links</h6>
+        <a href="{{ url_for('index') }}">Home</a>
+        <a href="{{ url_for('user_login') }}">User Login</a>
+        <a href="{{ url_for('owner_login') }}">Owner Login</a>
+      </div>
+      <div class="col-md-4 mb-4">
+        <h6>For Shop Owners</h6>
+        <a href="{{ url_for('ownersignup') }}">Register Your Shop</a>
+        <a href="{{ url_for('owner_login') }}">Manage Profile</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2024 ShopConnect &mdash; Final Year Project &mdash; All Rights Reserved</p>
+    </div>
+  </div>
+</footer>
+
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.3/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

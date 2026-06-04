@@ -1,0 +1,164 @@
+{% extends 'layout.html' %}
+{% block title %}ShopConnect - Find Local Shops Near You{% endblock %}
+
+{% block content %}
+<!-- HERO CAROUSEL -->
+<div id="heroCarousel" class="carousel slide hero-carousel" data-ride="carousel" data-interval="4000">
+  <ol class="carousel-indicators">
+    <li data-target="#heroCarousel" data-slide-to="0" class="active"></li>
+    <li data-target="#heroCarousel" data-slide-to="1"></li>
+    <li data-target="#heroCarousel" data-slide-to="2"></li>
+  </ol>
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="/static/images/s1.jpg" class="d-block w-100" alt="Shop Local">
+      <div class="carousel-caption-custom">
+        <h2>Discover Local Shops</h2>
+        <p>Find businesses near you with ease</p>
+      </div>
+    </div>
+    <div class="carousel-item">
+      <img src="/static/images/s2.png" class="d-block w-100" alt="Connect with Owners">
+      <div class="carousel-caption-custom">
+        <h2>Chat with Shop Owners</h2>
+        <p>Direct messaging — no middlemen</p>
+      </div>
+    </div>
+    <div class="carousel-item">
+      <img src="/static/images/s4.png" class="d-block w-100" alt="Browse Products">
+      <div class="carousel-caption-custom">
+        <h2>Browse Products by City</h2>
+        <p>Hyperlocal shopping made simple</p>
+      </div>
+    </div>
+  </div>
+  <a class="carousel-control-prev" href="#heroCarousel" role="button" data-slide="prev">
+    <span class="carousel-control-prev-icon"></span>
+  </a>
+  <a class="carousel-control-next" href="#heroCarousel" role="button" data-slide="next">
+    <span class="carousel-control-next-icon"></span>
+  </a>
+</div>
+
+<!-- CTA STRIP -->
+<div class="py-4 text-center" style="background:#fff; border-bottom:1px solid #eee;">
+  <div class="container d-flex flex-wrap justify-content-center gap-3 align-items-center">
+    <h5 class="mb-0 mr-3" style="color:#333;">Ready to get started?</h5>
+    <a href="{{ url_for('user_login') }}" class="btn btn-primary mr-2"><i class="fas fa-search mr-1"></i>Find Shops</a>
+    <a href="{{ url_for('ownersignup') }}" class="btn btn-outline-primary"><i class="fas fa-store mr-1"></i>Register Your Shop</a>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<div class="container my-5">
+  <div class="text-center mb-5">
+    <h2 class="section-title">Why <span>ShopConnect</span>?</h2>
+    <div class="section-divider mx-auto"></div>
+    <p class="text-muted">Everything you need to discover and connect with local businesses</p>
+  </div>
+  <div class="row">
+    <div class="col-md-4 mb-4">
+      <div class="feature-card">
+        <div class="icon">🔍</div>
+        <h5>Smart Search</h5>
+        <p>Search shops by product and city. Find exactly what you need, right in your neighbourhood.</p>
+      </div>
+    </div>
+    <div class="col-md-4 mb-4">
+      <div class="feature-card">
+        <div class="icon">💬</div>
+        <h5>Real-time Chat</h5>
+        <p>Chat directly with shop owners via our built-in messaging system — no phone calls needed.</p>
+      </div>
+    </div>
+    <div class="col-md-4 mb-4">
+      <div class="feature-card">
+        <div class="icon">🏪</div>
+        <h5>Shop Profiles</h5>
+        <p>Owners can showcase their shop, products, location, and contact info in one place.</p>
+      </div>
+    </div>
+    <div class="col-md-4 mb-4">
+      <div class="feature-card">
+        <div class="icon">📍</div>
+        <h5>City-Based Discovery</h5>
+        <p>Filter shops by your city. Support local businesses in your community.</p>
+      </div>
+    </div>
+    <div class="col-md-4 mb-4">
+      <div class="feature-card">
+        <div class="icon">🔒</div>
+        <h5>Secure Accounts</h5>
+        <p>Separate, secure login for users and shop owners with password hashing.</p>
+      </div>
+    </div>
+    <div class="col-md-4 mb-4">
+      <div class="feature-card">
+        <div class="icon">📸</div>
+        <h5>Shop Images</h5>
+        <p>Upload a shop image to make your profile stand out and attract customers.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-3 col-6 stat-item mb-3">
+        <h3>500+</h3>
+        <p>Registered Shops</p>
+      </div>
+      <div class="col-md-3 col-6 stat-item mb-3">
+        <h3>1200+</h3>
+        <p>Happy Users</p>
+      </div>
+      <div class="col-md-3 col-6 stat-item mb-3">
+        <h3>50+</h3>
+        <p>Cities Covered</p>
+      </div>
+      <div class="col-md-3 col-6 stat-item mb-3">
+        <h3>5000+</h3>
+        <p>Messages Sent</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<div class="container my-5">
+  <div class="text-center mb-5">
+    <h2 class="section-title">How It <span>Works</span></h2>
+    <div class="section-divider mx-auto"></div>
+  </div>
+  <div class="row align-items-center">
+    <div class="col-md-6 mb-4">
+      <div class="d-flex align-items-start mb-4">
+        <div class="mr-3" style="background:var(--primary);color:#fff;border-radius:50%;width:44px;height:44px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.1rem;flex-shrink:0;">1</div>
+        <div>
+          <h6 style="font-weight:700;color:#1c2b4a;">Create Your Account</h6>
+          <p class="text-muted" style="font-size:0.95rem;">Register as a user to find shops, or as an owner to list your business.</p>
+        </div>
+      </div>
+      <div class="d-flex align-items-start mb-4">
+        <div class="mr-3" style="background:var(--primary);color:#fff;border-radius:50%;width:44px;height:44px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.1rem;flex-shrink:0;">2</div>
+        <div>
+          <h6 style="font-weight:700;color:#1c2b4a;">Search for Products</h6>
+          <p class="text-muted" style="font-size:0.95rem;">Enter product name and city — e.g. "textiles in trichy" — to find local shops.</p>
+        </div>
+      </div>
+      <div class="d-flex align-items-start">
+        <div class="mr-3" style="background:var(--primary);color:#fff;border-radius:50%;width:44px;height:44px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.1rem;flex-shrink:0;">3</div>
+        <div>
+          <h6 style="font-weight:700;color:#1c2b4a;">Chat with Owners</h6>
+          <p class="text-muted" style="font-size:0.95rem;">Send a message directly to the shop owner and get answers instantly.</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6 mb-4">
+      <img src="/static/images/s3.jpg" alt="How it works" class="img-fluid rounded" style="box-shadow:0 8px 32px rgba(0,0,0,0.12);">
+    </div>
+  </div>
+</div>
+{% endblock %}

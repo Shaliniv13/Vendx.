@@ -1,0 +1,42 @@
+{% extends 'layout.html' %}
+{% block title %}Messages - ShopConnect{% endblock %}
+{% block content %}
+
+<div class="container my-5">
+  <h4 class="section-title"><i class="fas fa-envelope mr-2"></i>My <span>Messages</span></h4>
+  <div class="section-divider"></div>
+
+  {% if messages %}
+    {% for message in messages %}
+    <div class="msg-thread-card {% if message[5] == 'False' %}unread{% endif %}">
+      <div class="d-flex justify-content-between align-items-start flex-wrap">
+        <div>
+          <strong><i class="fas fa-user-circle mr-1" style="color:var(--primary);"></i>
+            From: {{ message[1] }}
+          </strong>
+          <span class="ml-2 badge badge-{% if message[5] == 'False' %}warning{% else %}secondary{% endif %}">
+            {% if message[5] == 'False' %}Unread{% else %}Read{% endif %}
+          </span>
+          <p class="mt-2 mb-1">{{ message[3] }}</p>
+          <small class="text-muted"><i class="far fa-clock mr-1"></i>{{ message[4] }}</small>
+        </div>
+      </div>
+
+      <!-- Reply Form -->
+      <form action="{{ url_for('reply', message_id=message[0]) }}" method="post" class="mt-3 d-flex">
+        <input type="text" name="message_content" class="form-control mr-2" placeholder="Type your reply..." required>
+        <button type="submit" class="btn btn-primary btn-sm px-4">
+          <i class="fas fa-reply mr-1"></i> Reply
+        </button>
+      </form>
+    </div>
+    {% endfor %}
+  {% else %}
+    <div class="empty-state">
+      <div class="icon">📭</div>
+      <h5>No messages yet</h5>
+      <p>When users contact you, messages will appear here.</p>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

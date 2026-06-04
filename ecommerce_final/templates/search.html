@@ -1,0 +1,47 @@
+{% extends 'layout.html' %}
+{% block title %}Search Shops - ShopConnect{% endblock %}
+{% block content %}
+
+<!-- SEARCH HERO -->
+<div class="search-hero">
+  <div class="container">
+    <h1><i class="fas fa-search mr-2"></i>Find Local Shops</h1>
+    <p>Search by product and city to discover shops near you</p>
+    <form action="{{ url_for('searchresult') }}" method="post">
+      <div class="search-box mx-auto">
+        <input type="text" name="search_query" placeholder='Try "textiles in trichy" or "AC repair in Chennai"' required>
+        <button type="submit"><i class="fas fa-search mr-1"></i> Search</button>
+      </div>
+    </form>
+    <p class="mt-3" style="font-size:0.85rem;opacity:0.7;">Tip: Use the format <strong>"product in city"</strong> for best results</p>
+  </div>
+</div>
+
+<!-- POPULAR CATEGORIES -->
+<div class="container my-5">
+  <h4 class="section-title text-center mb-2">Popular <span>Categories</span></h4>
+  <div class="section-divider mx-auto mb-4"></div>
+  <div class="row justify-content-center">
+    {% set categories = [
+      ('👗', 'Textiles'),
+      ('❄️', 'AC & Cooling'),
+      ('📱', 'Electronics'),
+      ('🔧', 'Plumbing'),
+      ('⚡', 'Electrician'),
+      ('🍲', 'Food & Catering')
+    ] %}
+    {% for emoji, cat in categories %}
+    <div class="col-md-2 col-4 mb-3 text-center">
+      <form action="{{ url_for('searchresult') }}" method="post">
+        <input type="hidden" name="search_query" value="{{ cat }}">
+        <button type="submit" class="btn btn-light w-100 py-3" style="border-radius:10px;border:1.5px solid #dde3ee;">
+          <div style="font-size:1.8rem;">{{ emoji }}</div>
+          <div style="font-size:0.85rem;font-weight:600;color:#1c2b4a;margin-top:6px;">{{ cat }}</div>
+        </button>
+      </form>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+{% endblock %}
